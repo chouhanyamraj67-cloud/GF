@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Birthday Journey</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+
+body{
+height:100vh;
+background:linear-gradient(270deg,#ff1493,#ffd700,#ff69b4,#ff1493);
+background-size:600% 600%;
+animation:bg 10s infinite;
+overflow:hidden;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* Progress bar */
+.progress{
+position:fixed;top:0;left:0;height:6px;width:0%;
+background:white;box-shadow:0 0 15px white;
+transition:.6s;z-index:999;
+}
+
+/* Pages */
+.page{
+position:absolute;inset:0;
+display:flex;align-items:center;justify-content:center;
+opacity:0;pointer-events:none;transition:1s;
+}
+.page.active{opacity:1;pointer-events:auto}
+
+/* Card */
+.card{
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(20px);
+padding:45px;border-radius:35px;
+text-align:center;
+box-shadow:0 0 60px rgba(0,0,0,.45);
+animation:pop 1.2s;max-width:92%;
+}
+@keyframes pop{
+from{transform:scale(.6) rotateX(20deg);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+h1{
+font-size:42px;
+margin-bottom:15px;
+text-shadow:0 0 25px rgba(255,20,147,.9);
+}
+p{font-size:18px;margin-bottom:25px}
+
+/* Buttons */
+button{
+padding:15px 45px;
+border:none;border-radius:40px;
+background:linear-gradient(135deg,#ff1493,#ffd700);
+color:white;font-size:16px;
+cursor:pointer;margin:10px;
+box-shadow:0 0 30px rgba(255,20,147,.9);
+transition:.3s;
+}
+button:hover{transform:scale(1.15)}
+
+input{
+padding:12px;border-radius:12px;
+border:none;font-size:16px;
+outline:none;
+}
+
+/* Shake */
+.shake{animation:shake .4s}
+@keyframes shake{
+0%{transform:translateX(0)}
+25%{transform:translateX(-8px)}
+50%{transform:translateX(8px)}
+75%{transform:translateX(-8px)}
+100%{transform:translateX(0)}
+}
+
+/* Music */
+.music{
+position:fixed;bottom:20px;right:20px;
+padding:12px 20px;border-radius:30px;
+border:none;cursor:pointer;
+background:linear-gradient(135deg,#ff1493,#ffd700);
+color:white;box-shadow:0 0 20px rgba(255,20,147,.8);
+z-index:999;
+}
+
+/* Krishna Divine Image */
+.krishna{
+width:180px;
+height:180px;
+border-radius:50%;
+object-fit:cover;
+margin:15px auto;
+border:4px solid rgba(255,255,255,.8);
+box-shadow:
+0 0 25px rgba(0,255,255,.9),
+0 0 50px rgba(0,200,255,.7);
+animation:divine 3s infinite alternate;
+}
+
+@keyframes divine{
+from{transform:scale(1)}
+to{transform:scale(1.08)}
+}
+
+/* Confetti */
+.confetti{
+position:fixed;top:-10px;font-size:22px;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(120vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="bar"></div>
+
+<audio id="music" loop>
+<source src="https://www.chosic.com" type="audio/mpeg">
+</audio>
+<source src="romantic.mp3" type="audio/mpeg">
+</audio>
+<button class="music" onclick="toggleMusic()">🎵 Music</button>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<div class="card">
+<h1>Welcome 💖</h1>
+<p>Ye journey pyaar aur bhakti dono se bhari hai 🙏</p>
+<button onclick="go(2,20)">Start 💕</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<div class="card">
+<h1>Task 1 🧠</h1>
+<p>Sabse special kaun hai?</p>
+<button onclick="wrong(this)">Koi aur ❌</button>
+<button onclick="go(3,40)">Meri GF 💖</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<div class="card">
+<h1>Task 2 🔐</h1>
+<p>Password likho (hint: LOVE)</p>
+<input id="pass" placeholder="Type here">
+<br><br>
+<button onclick="check()">Unlock 🔓</button>
+</div>
+</div>
+
+<!-- PAGE 4 – KRISHNA JI -->
+<div class="page" id="p4">
+<div class="card">
+<h1>🦚 Shri Krishna 🦚</h1>
+
+<img src="krishna.jpg" class="krishna"
+onerror="this.style.display='none'">
+
+<p>
+Jahan Krishna hain  
+wahan prem, shanti aur raksha hamesha rehti hai 💙
+</p>
+
+<button onclick="go(5,75)">Continue ➡️</button>
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="p5">
+<div class="card">
+<h1>🎂 HAPPY BIRTHDAY 🎂</h1>
+<h1>💖 MAUSI 💖</h1>
+<p>
+Shri Krishna ji aapko  
+hamesha swasth, khush aur surakshit rakhen 🙏💙
+</p>
+</div>
+</div>
+
+<script>
+function go(n,p){
+    document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
+    document.getElementById('p'+n).classList.add('active');
+    document.getElementById('bar').style.width=p+'%';
+    if(n>1) {
+        var music = document.getElementById('music');
+        music.play().catch(()=>{});
+    }
+    // जब Mausi आखिरी पेज (5) पर आएँगी, तब फूलों की बारिश होगी
+    if(n === 5) startConfetti();
+}
+
+function wrong(btn){
+    btn.classList.add('shake');
+    setTimeout(()=>btn.classList.remove('shake'),400);
+    alert("❌ Galat jawab!");
+}
+
+function check(){
+    if(document.getElementById('pass').value.toLowerCase()==="love"){
+        go(4,60);
+    } else {
+        alert("❌ Wrong password!");
+    }
+}
+
+function toggleMusic(){
+    var music = document.getElementById('music');
+    music.paused ? music.play() : music.pause();
+}
+
+// यह नया हिस्सा है जो फूलों और सितारों की बारिश करेगा
+function startConfetti() {
+    for(let i=0; i<60; i++) {
+        const conf = document.createElement('div');
+        conf.className = 'confetti';
+        // यहाँ आप अपनी पसंद के इमोजी रख सकते हैं
+        const icons = ['🌸','✨','💙','🎈','🎊','🌹'];
+        conf.innerText = icons[Math.floor(Math.random()*icons.length)];
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        conf.style.opacity = Math.random();
+        document.body.appendChild(conf);
+    }
+}
+</script>
+
+
+</body>
+</html>
